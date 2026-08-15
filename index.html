@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>LifeDrop – Emergency Blood Connect</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    :root {
+      --ivory: #FBF6F1;
+      --ivory-dim: #F4EBE2;
+      --charcoal: #241B19;
+      --charcoal-soft: #5B4B47;
+      --blood: #C21E3A;
+      --blood-deep: #7F1229;
+      --teal: #0E6E63;
+      --teal-soft: #E4F1EE;
+      --gold: #E1A23D;
+      --line: rgba(36,27,25,0.09);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, #efe2d6 0%, transparent 45%),
+        var(--ivory-dim);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .phone-mock {
+      max-width: 400px;
+      width: 100%;
+      background: var(--ivory);
+      border-radius: 40px;
+      box-shadow: 0 30px 60px -15px rgba(36,27,25,0.35), 0 0 0 10px #17110f;
+      overflow: hidden;
+      position: relative;
+      height: 700px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .status-bar {
+      padding: 14px 22px 8px 22px;
+      background: var(--ivory);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--charcoal);
+      display: flex;
+      justify-content: space-between;
+      letter-spacing: 0.3px;
+    }
+
+    .app-screen {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 20px 28px 20px;
+      scroll-behavior: smooth;
+    }
+    .app-screen::-webkit-scrollbar { width: 3px; }
+    .app-screen::-webkit-scrollbar-track { background: transparent; }
+    .app-screen::-webkit-scrollbar-thumb { background: var(--blood); border-radius: 8px; }
+
+    h1, h2, h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: var(--charcoal);
+    }
+
+    /* ---------- Pulse motif (signature element) ---------- */
+    .pulse-divider {
+      width: 100%;
+      height: 28px;
+      margin: 4px 0 18px 0;
+      opacity: 0.85;
+    }
+    .pulse-divider svg { width: 100%; height: 100%; }
+    .pulse-line-path {
+      fill: none;
+      stroke: var(--blood);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 300;
+      stroke-dashoffset: 300;
+      animation: draw-pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes draw-pulse {
+      0% { stroke-dashoffset: 300; }
+      45% { stroke-dashoffset: 0; }
+      55% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -300; }
+    }
+
+    .logo-wrap { text-align: center; margin: 30px 0 6px 0; }
+    .logo-mark {
+      width: 74px; height: 74px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 22px;
+      background: linear-gradient(150deg, var(--blood) 0%, var(--blood-deep) 100%);
+      color: var(--ivory);
+      font-size: 34px;
+      box-shadow: 0 14px 24px -8px rgba(194,30,58,0.45);
+      position: relative;
+    }
+    .brand-name {
+      font-family: 'Fraunces', serif;
+      font-size: 30px;
+      font-weight: 700;
+      margin-top: 14px;
+      color: var(--charcoal);
+    }
+    .brand-name em { color: var(--blood); font-style: normal; }
+    .tagline {
+      text-align: center;
+      color: var(--charcoal-soft);
+      font-size: 14.5px;
+      font-weight: 500;
+      margin: 8px 0 26px;
+      letter-spacing: 0.15px;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      margin-bottom: 11px;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.2px;
+    }
+    .btn-primary {
+      background: linear-gradient(150deg, var(--blood) 0%, var(--blood-deep) 100%);
+      color: var(--ivory);
+      box-shadow: 0 10px 20px -8px rgba(194,30,58,0.5);
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-secondary {
+      background: var(--ivory);
+      color: var(--charcoal);
+      border: 1.5px solid var(--line);
+    }
+    .btn-secondary:active { background: var(--ivory-dim); }
+    .btn-danger {
+      background: transparent;
+      color: var(--blood-deep);
+      border: 1.5px solid rgba(194,30,58,0.35);
+    }
+    .btn-danger:active { background: rgba(194,30,58,0.06); }
+    .btn-teal {
+      background: var(--teal);
+      color: var(--ivory);
+      box-shadow: 0 10px 20px -8px rgba(14,110,99,0.4);
+    }
+
+    /* ---------- Cards ---------- */
+    .card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 20px;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px -14px rgba(36,27,25,0.18);
+    }
+    .form-group { margin-bottom: 18px; }
+    label {
+      font-weight: 600;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--charcoal-soft);
+      margin-bottom: 8px;
+      display: block;
+    }
+    select, input {
+      width: 100%;
+      padding: 13px 15px;
+      font-size: 15.5px;
+      font-family: 'Inter', sans-serif;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--ivory);
+      outline: none;
+      color: var(--charcoal);
+      transition: 0.2s;
+    }
+    select:focus, input:focus {
+      border-color: var(--blood);
+      box-shadow: 0 0 0 3px rgba(194,30,58,0.12);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--ivory);
+      border-radius: 14px;
+      padding: 6px;
+      border: 1.5px solid var(--line);
+    }
+    .stepper-btn {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--blood);
+      cursor: pointer;
+    }
+    .stepper-value {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 21px;
+      font-weight: 600;
+      min-width: 50px;
+      text-align: center;
+      color: var(--charcoal);
+    }
+
+    .location-badge {
+      background: var(--teal-soft);
+      border: 1px solid rgba(14,110,99,0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 8px;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    /* ---------- Loader / search ---------- */
+    .loader-container { text-align: center; padding: 26px 0 10px; }
+    .pulse-loader {
+      width: 88px; height: 88px;
+      margin: 0 auto 18px;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pulse-loader .ring {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(194,30,58,0.35);
+      animation: ring-expand 1.8s ease-out infinite;
+    }
+    .pulse-loader .core {
+      width: 30px; height: 30px;
+      background: var(--blood);
+      border-radius: 50%;
+      font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 6px rgba(194,30,58,0.12);
+    }
+    @keyframes ring-expand {
+      0% { transform: scale(0.4); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .status-chip {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.5px;
+      color: var(--blood-deep);
+      background: rgba(194,30,58,0.08);
+      border: 1px solid rgba(194,30,58,0.2);
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-top: 18px;
+    }
+
+    .map-preview {
+      background:
+        radial-gradient(circle at 25% 30%, rgba(14,110,99,0.10) 0, transparent 55%),
+        radial-gradient(circle at 75% 70%, rgba(194,30,58,0.08) 0, transparent 55%),
+        var(--ivory-dim);
+      height: 130px;
+      border-radius: 18px;
+      margin: 16px 0;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--charcoal-soft);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px dashed var(--line);
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .donor-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blood);
+      box-shadow: 0 10px 24px -14px rgba(36,27,25,0.2);
+    }
+    .flex-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .toggle-switch {
+      width: 48px; height: 27px;
+      background: var(--line);
+      border-radius: 20px;
+      position: relative;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid rgba(36,27,25,0.1);
+    }
+    .toggle-switch.active { background: var(--blood); border-color: var(--blood); }
+    .toggle-knob {
+      width: 21px; height: 21px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px; left: 2px;
+      transition: 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .toggle-switch.active .toggle-knob { left: 24px; }
+
+    .hidden { display: none; }
+    .text-small { font-size: 12.5px; color: var(--charcoal-soft); }
+    .distance {
+      background: var(--teal-soft);
+      color: var(--teal);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--blood);
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .badge-matched {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--teal);
+      color: #fff;
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .lang-toggle {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      background: var(--ivory-dim);
+      color: var(--charcoal);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 5px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s;
+    }
+    .lang-toggle:active { transform: scale(0.95); background: var(--ivory); }
+    .lang-toggle .globe { font-size: 12px; }
+  </style>
+</head>
+<body>
+<div class="phone-mock" id="appContainer">
+  <div class="status-bar">
+    <span>9:41</span>
+    <button class="lang-toggle" id="langToggleBtn"><span class="globe">&#127760;</span><span id="langToggleLabel">বাংলা</span></button>
+  </div>
+  <div class="app-screen" id="screenContainer"></div>
+</div>
+
+<script>
+  function pulseSVG(color) {
+    color = color || 'var(--blood)';
+    return `<div class="pulse-divider"><svg viewBox="0 0 300 28" preserveAspectRatio="none">
+      <path class="pulse-line-path" style="stroke:${color}" d="M0,14 L60,14 L75,14 L85,4 L95,24 L105,2 L115,14 L140,14 L155,14 L165,20 L175,8 L185,14 L300,14"/>
+    </svg></div>`;
+  }
+
+  // ---------- Language ----------
+  let currentLang = "en"; // 'en' or 'bn'
+  const dict = {
+    tagline: { en: "Need blood? One tap can save a life.", bn: "রক্ত দরকার? একটি ট্যাপেই একটি জীবন বাঁচতে পারে।" },
+    requestBlood: { en: "REQUEST BLOOD", bn: "রক্ত চাই" },
+    imDonor: { en: "I'm a Donor →", bn: "আমি একজন ডোনার →" },
+    emergencyFirst: { en: "EMERGENCY-FIRST · REAL-TIME", bn: "জরুরি-প্রথম · রিয়েল-টাইম" },
+    emergencyRequest: { en: "Emergency Request", bn: "জরুরি অনুরোধ" },
+    whoNeedsBlood: { en: "Who needs blood?", bn: "কার রক্ত দরকার?" },
+    bloodGroup: { en: "Blood Group", bn: "রক্তের গ্রুপ" },
+    unitsRequired: { en: "Units Required", bn: "প্রয়োজনীয় ইউনিট" },
+    hospitalName: { en: "Hospital Name (Optional)", bn: "হাসপাতালের নাম (ঐচ্ছিক)" },
+    hospitalPlaceholder: { en: "e.g., City Hospital", bn: "যেমন, সিটি হাসপাতাল" },
+    yourLocation: { en: "Your Location", bn: "আপনার অবস্থান" },
+    refreshLocation: { en: "Refresh Location", bn: "অবস্থান রিফ্রেশ করুন" },
+    sendEmergency: { en: "SEND EMERGENCY REQUEST", bn: "জরুরি অনুরোধ পাঠান" },
+    cancel: { en: "Cancel", bn: "বাতিল করুন" },
+    searchingDonors: { en: "Searching nearby donors…", bn: "কাছাকাছি ডোনার খোঁজা হচ্ছে…" },
+    liveMapPreview: { en: "Live map preview · locating donors within 3 km", bn: "লাইভ ম্যাপ প্রিভিউ · ৩ কিমি এর মধ্যে ডোনার খোঁজা হচ্ছে" },
+    statusPending: { en: "STATUS: PENDING · BROADCAST ACTIVE", bn: "অবস্থা: অপেক্ষমাণ · সম্প্রচার সক্রিয়" },
+    cancelRequestBtn: { en: "Cancel Request", bn: "অনুরোধ বাতিল করুন" },
+    donorMatched: { en: "Donor Matched", bn: "ডোনার পাওয়া গেছে" },
+    call: { en: "CALL", bn: "কল করুন" },
+    chat: { en: "CHAT", bn: "চ্যাট করুন" },
+    markCompleted: { en: "Mark as Completed", bn: "সম্পন্ন হিসেবে চিহ্নিত করুন" },
+    requestCompleted: { en: "Request Completed", bn: "অনুরোধ সম্পন্ন হয়েছে" },
+    thanksForUsing: { en: "Thank you for using LifeDrop.", bn: "লাইফড্রপ ব্যবহার করার জন্য ধন্যবাদ।" },
+    thankDonor: { en: "Thank Donor", bn: "ডোনারকে ধন্যবাদ জানান" },
+    reportIssue: { en: "Report Issue", bn: "সমস্যা রিপোর্ট করুন" },
+    newRequest: { en: "+ New Request", bn: "+ নতুন অনুরোধ" },
+    home: { en: "Home", bn: "হোম" },
+    donorEyebrow: { en: "Donor", bn: "ডোনার" },
+    hello: { en: "Hello, ", bn: "হ্যালো, " },
+    available: { en: "Available", bn: "উপলব্ধ" },
+    receivingAlerts: { en: "RECEIVING ALERTS", bn: "সতর্কতা পাচ্ছেন" },
+    offline: { en: "OFFLINE", bn: "অফলাইন" },
+    availableInfo: { en: "When available, you'll receive real-time emergency requests nearby.", bn: "উপলব্ধ থাকলে, আপনি কাছাকাছি রিয়েল-টাইম জরুরি অনুরোধ পাবেন।" },
+    switchToRequester: { en: "Switch to Requester Mode", bn: "অনুরোধকারী মোডে যান" },
+    beALifeline: { en: "LIFEDROP · BE A LIFELINE", bn: "লাইফড্রপ · একটি জীবনরেখা হোন" },
+    incomingEmergency: { en: "Incoming Emergency", bn: "আগত জরুরি অনুরোধ" },
+    unitsNeeded: { en: "Units needed:", bn: "প্রয়োজনীয় ইউনিট:" },
+    hospitalLabel: { en: "Hospital:", bn: "হাসপাতাল:" },
+    distanceLabel: { en: "Distance:", bn: "দূরত্ব:" },
+    accept: { en: "ACCEPT", bn: "গ্রহণ করুন" },
+    decline: { en: "DECLINE", bn: "প্রত্যাখ্যান করুন" },
+    liveConnection: { en: "Live Connection", bn: "লাইভ সংযোগ" },
+    patientLabel: { en: "Patient:", bn: "রোগী:" },
+    patientDesc: { en: "Emergency patient, needs immediate help.", bn: "জরুরি রোগী, তাৎক্ষণিক সাহায্য দরকার।" },
+    liveMapNav: { en: "Live map with navigation route", bn: "নেভিগেশন রুটসহ লাইভ ম্যাপ" },
+    navigate: { en: "NAVIGATE", bn: "নেভিগেট করুন" },
+    completeDonation: { en: "Complete Donation", bn: "দান সম্পন্ন করুন" },
+    generalHospital: { en: "General Hospital", bn: "জেনারেল হাসপাতাল" },
+    cityCareMedical: { en: "City Care Medical", bn: "সিটি কেয়ার মেডিকেল" },
+    autoDetecting: { en: "Auto-detecting...", bn: "স্বয়ংক্রিয়ভাবে সনাক্ত করা হচ্ছে..." },
+    gulshanAuto: { en: "Gulshan, Dhaka (auto)", bn: "গুলশান, ঢাকা (স্বয়ংক্রিয়)" },
+    bananiAuto: { en: "Dhaka, Banani (auto)", bn: "ঢাকা, বনানী (স্বয়ংক্রিয়)" },
+    mirpurUpdated: { en: "Updated: Mirpur DOHS", bn: "হালনাগাদ: মিরপুর ডিওএইচএস" },
+    alertCallingDonor: { en: "Calling donor {name} (simulated)", bn: "ডোনার {name}-কে কল করা হচ্ছে (সিমুলেটেড)" },
+    alertChatDonor: { en: "Chat with donor – emergency channel opened", bn: "ডোনারের সাথে চ্যাট – জরুরি চ্যানেল খোলা হয়েছে" },
+    alertThankYou: { en: "Thank-you message sent to donor!", bn: "ডোনারকে ধন্যবাদ বার্তা পাঠানো হয়েছে!" },
+    alertIssueReported: { en: "Issue reported to LifeDrop support.", bn: "সমস্যাটি লাইফড্রপ সাপোর্টে রিপোর্ট করা হয়েছে।" },
+    alertCallingPatient: { en: "Calling patient emergency contact", bn: "রোগীর জরুরি নম্বরে কল করা হচ্ছে" },
+    alertLiveChat: { en: "Live chat connected", bn: "লাইভ চ্যাট সংযুক্ত হয়েছে" },
+    alertNavigate: { en: "Opening maps navigation to hospital", bn: "হাসপাতালের দিকে ম্যাপ নেভিগেশন খোলা হচ্ছে" },
+    alertDonationComplete: { en: "Donation completed! Thank you, hero.", bn: "দান সম্পন্ন হয়েছে! ধন্যবাদ, আপনি একজন বীর।" },
+    langLabel: { en: "বাংলা", bn: "English" }
+  };
+  function t(key) { return (dict[key] && dict[key][currentLang]) || key; }
+
+  let currentUserType = "requester";
+  let currentScreen = "splash";
+  let requesterState = {
+    bloodGroup: "A+", units: 2, hospital: "", location: t('autoDetecting'),
+    donor: null, requestActive: false, searchingInterval: null
+  };
+  let donorState = { name: "Rahul Sharma", bloodGroup: "O+", isAvailable: true, currentEmergency: null };
+  let mockDonorFound = { name: "Ayesha Khan", bloodGroup: "A+", distance: "1.2 km", phone: "+880 1234 567890", chatId: "donor_ayesha" };
+
+  function render() {
+    const container = document.getElementById('screenContainer');
+    if (!container) return;
+    let html = '';
+    if (currentUserType === 'requester') {
+      switch(currentScreen) {
+        case 'splash': html = getSplashScreen(); break;
+        case 'requestForm': html = getEmergencyRequestForm(); break;
+        case 'searching': html = getSearchingDonorsScreen(); break;
+        case 'donorFound': html = getDonorFoundScreen(); break;
+        case 'completed': html = getRequestCompletedScreen(); break;
+        default: html = getSplashScreen();
+      }
+    } else {
+      switch(currentScreen) {
+        case 'donorHome': html = getDonorHomeScreen(); break;
+        case 'incomingRequest': html = getIncomingRequestScreen(); break;
+        case 'liveConnection': html = getLiveConnectionScreen(); break;
+        default: html = getDonorHomeScreen();
+      }
+    }
+    container.innerHTML = html;
+    attachEventListeners();
+  }
+
+  function getSplashScreen() {
+    return `
+      <div class="logo-wrap">
+        <div class="logo-mark">&#129656;</div>
+        <div class="brand-name">Life<em>Drop</em></div>
+      </div>
+      <div class="tagline">${t('tagline')}</div>
+      ${pulseSVG()}
+      <button class="btn btn-primary" id="requestBloodBtn">${t('requestBlood')}</button>
+      <div style="margin-top: 6px; text-align: center;">
+        <button class="btn btn-secondary" id="switchToDonorBtn">${t('imDonor')}</button>
+      </div>
+      <div class="text-small" style="text-align:center; margin-top:30px; letter-spacing:0.4px;">${t('emergencyFirst')}</div>
+    `;
+  }
+
+  function getEmergencyRequestForm() {
+    return `
+      <span class="eyebrow">${t('emergencyRequest')}</span>
+      <h2 style="margin-bottom: 16px;">${t('whoNeedsBlood')}</h2>
+      <div class="card">
+        <div class="form-group">
+          <label>${t('bloodGroup')}</label>
+          <select id="bloodGroupSelect">
+            <option ${requesterState.bloodGroup === 'A+' ? 'selected' : ''}>A+</option>
+            <option ${requesterState.bloodGroup === 'A-' ? 'selected' : ''}>A-</option>
+            <option ${requesterState.bloodGroup === 'B+' ? 'selected' : ''}>B+</option>
+            <option ${requesterState.bloodGroup === 'B-' ? 'selected' : ''}>B-</option>
+            <option ${requesterState.bloodGroup === 'O+' ? 'selected' : ''}>O+</option>
+            <option ${requesterState.bloodGroup === 'O-' ? 'selected' : ''}>O-</option>
+            <option ${requesterState.bloodGroup === 'AB+' ? 'selected' : ''}>AB+</option>
+            <option ${requesterState.bloodGroup === 'AB-' ? 'selected' : ''}>AB-</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>${t('unitsRequired')}</label>
+          <div class="stepper">
+            <button class="stepper-btn" id="decrementUnits">&minus;</button>
+            <span class="stepper-value" id="unitsValue">${requesterState.units}</span>
+            <button class="stepper-btn" id="incrementUnits">&plus;</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>${t('hospitalName')}</label>
+          <input type="text" id="hospitalInput" placeholder="${t('hospitalPlaceholder')}" value="${requesterState.hospital}">
+        </div>
+        <div class="form-group">
+          <label>${t('yourLocation')}</label>
+          <div class="location-badge" id="locationDisplay">${requesterState.location}</div>
+          <button class="btn btn-secondary" id="refreshLocation" style="margin-top:10px; padding:11px;">${t('refreshLocation')}</button>
+        </div>
+        <button class="btn btn-primary" id="sendEmergencyBtn">${t('sendEmergency')}</button>
+        <button class="btn btn-danger" id="cancelRequestBtn" style="margin-bottom:0;">${t('cancel')}</button>
+      </div>
+    `;
+  }
+
+  function getSearchingDonorsScreen() {
+    return `
+      <div class="loader-container">
+        <div class="pulse-loader">
+          <div class="ring"></div>
+          <div class="ring" style="animation-delay:0.6s"></div>
+          <div class="core">&#129656;</div>
+        </div>
+        <h3 style="margin-top: 6px;">${t('searchingDonors')}</h3>
+        <div class="map-preview">${t('liveMapPreview')}</div>
+        <span class="status-chip">${t('statusPending')}</span>
+        <button class="btn btn-secondary" id="cancelSearchBtn" style="margin-top: 26px;">${t('cancelRequestBtn')}</button>
+      </div>
+    `;
+  }
+
+  function getDonorFoundScreen() {
+    const donor = requesterState.donor || mockDonorFound;
+    return `
+      <div style="margin-bottom: 18px;"><span class="badge-matched">&check; ${t('donorMatched')}</span></div>
+      <div class="donor-card">
+        <div class="flex-row">
+          <h3>${donor.name}</h3>
+          <span class="distance">${donor.distance}</span>
+        </div>
+        <p style="font-family:'IBM Plex Mono', monospace; font-size: 22px; font-weight:600; margin: 10px 0; color: var(--blood);">${donor.bloodGroup}</p>
+        <div class="flex-row" style="margin-top: 14px; gap: 10px;">
+          <button class="btn btn-primary" id="callDonorBtn" style="flex:1; margin:0;">${t('call')}</button>
+          <button class="btn btn-secondary" id="chatDonorBtn" style="flex:1; margin:0;">${t('chat')}</button>
+        </div>
+      </div>
+      <button class="btn btn-danger" id="completeManualBtn">${t('markCompleted')}</button>
+    `;
+  }
+
+  function getRequestCompletedScreen() {
+    return `
+      <div style="text-align: center; margin: 26px 0 6px;">
+        <div style="background: var(--teal-soft); width: 76px; height: 76px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 36px; color: var(--teal);">&check;</div>
+        <h2 style="margin: 22px 0 8px;">${t('requestCompleted')}</h2>
+        <p class="text-small" style="font-size:14px;">${t('thanksForUsing')}</p>
+        ${pulseSVG('var(--teal)')}
+        <button class="btn btn-teal" id="thankDonorBtn">${t('thankDonor')}</button>
+        <button class="btn btn-danger" id="reportIssueBtn">${t('reportIssue')}</button>
+        <button class="btn btn-secondary" id="newRequestBtn">${t('newRequest')}</button>
+        <button class="btn btn-secondary" id="backToSplashHome">${t('home')}</button>
+      </div>
+    `;
+  }
+
+  function getDonorHomeScreen() {
+    return `
+      <div class="flex-row" style="margin: 6px 0 20px;">
+        <div>
+          <span class="eyebrow">${t('donorEyebrow')}</span>
+          <h2>${t('hello')}${donorState.name}</h2>
+          <p style="color: var(--blood); font-weight: 700; font-family:'IBM Plex Mono', monospace; margin-top:2px;">${donorState.bloodGroup}</p>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+          <span class="text-small" style="font-weight:600;">${t('available')}</span>
+          <div id="availabilityToggle" class="toggle-switch ${donorState.isAvailable ? 'active' : ''}"><div class="toggle-knob"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <p style="margin-bottom: 10px; font-weight:700; color: ${donorState.isAvailable ? 'var(--blood)' : 'var(--charcoal-soft)'};">${donorState.isAvailable ? t('receivingAlerts') : t('offline')}</p>
+        <p class="text-small">${t('availableInfo')}</p>
+      </div>
+      <button class="btn btn-secondary" id="switchToRequesterBtn">${t('switchToRequester')}</button>
+      <div class="text-small" style="margin-top: 30px; text-align:center; letter-spacing:0.4px;">${t('beALifeline')}</div>
+    `;
+  }
+
+  function getIncomingRequestScreen() {
+    const req = { bloodGroup: requesterState.bloodGroup, units: requesterState.units, distance: '1.8 km', hospital: requesterState.hospital || t('generalHospital') };
+    return `
+      <div class="card" style="border: 1.5px solid var(--blood);">
+        <span class="eyebrow">${t('incomingEmergency')}</span>
+        <p style="font-family:'IBM Plex Mono', monospace; font-size: 34px; font-weight:600; margin: 8px 0; color: var(--blood);">${req.bloodGroup}</p>
+        <p class="text-small" style="font-size:14px; margin-bottom:4px;">${t('unitsNeeded')} <strong style="color:var(--charcoal);">${req.units}</strong></p>
+        <p class="text-small" style="font-size:14px; margin-bottom:4px;">${t('hospitalLabel')} <strong style="color:var(--charcoal);">${req.hospital}</strong></p>
+        <p class="text-small" style="font-size:14px;">${t('distanceLabel')} <strong style="color:var(--charcoal);">${req.distance}</strong></p>
+        <div class="flex-row" style="margin-top: 22px; gap: 10px;">
+          <button class="btn btn-primary" id="acceptEmergencyBtn" style="flex:1; margin:0;">${t('accept')}</button>
+          <button class="btn btn-danger" id="declineEmergencyBtn" style="flex:1; margin:0;">${t('decline')}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function getLiveConnectionScreen() {
+    return `
+      <span class="eyebrow">${t('liveConnection')}</span>
+      <div class="card">
+        <p style="font-size:14px; margin-bottom:6px;"><strong>${t('patientLabel')}</strong> ${t('patientDesc')}</p>
+        <p style="font-size:14px;"><strong>${t('hospitalLabel')}</strong> ${requesterState.hospital || t('cityCareMedical')}</p>
+        <div class="map-preview">${t('liveMapNav')}</div>
+        <div class="flex-row" style="gap:8px;">
+          <button class="btn btn-primary" id="liveCallBtn" style="flex:1; margin:0; font-size:13.5px; padding:14px 8px;">${t('call')}</button>
+          <button class="btn btn-secondary" id="liveChatBtn" style="flex:1; margin:0; font-size:13.5px; padding:14px 8px;">${t('chat')}</button>
+          <button class="btn btn-secondary" id="navigateBtn" style="flex:1; margin:0; font-size:13.5px; padding:14px 8px;">${t('navigate')}</button>
+        </div>
+        <button class="btn btn-teal" id="completeDonationBtn" style="margin-top: 18px; margin-bottom:0;">${t('completeDonation')}</button>
+      </div>
+    `;
+  }
+
+  function simulateLocationDetection() {
+    if (currentUserType === 'requester') {
+      requesterState.location = t('bananiAuto');
+      const locSpan = document.getElementById('locationDisplay');
+      if (locSpan) locSpan.innerHTML = requesterState.location;
+    }
+  }
+
+  function attachEventListeners() {
+    const langToggleBtn = document.getElementById('langToggleBtn');
+    if (langToggleBtn) langToggleBtn.onclick = () => {
+      currentLang = currentLang === 'en' ? 'bn' : 'en';
+      const label = document.getElementById('langToggleLabel');
+      if (label) label.innerText = t('langLabel');
+      render();
+    };
+
+    const requestBloodBtn = document.getElementById('requestBloodBtn');
+    if (requestBloodBtn) requestBloodBtn.onclick = () => { currentScreen = 'requestForm'; render(); };
+    const switchToDonor = document.getElementById('switchToDonorBtn');
+    if (switchToDonor) switchToDonor.onclick = () => { currentUserType = 'donor'; donorState.isAvailable = true; currentScreen = 'donorHome'; render(); };
+    const switchToRequester = document.getElementById('switchToRequesterBtn');
+    if (switchToRequester) switchToRequester.onclick = () => { currentUserType = 'requester'; currentScreen = 'splash'; render(); };
+
+    const decrement = document.getElementById('decrementUnits');
+    if (decrement) decrement.onclick = () => { if(requesterState.units > 1) requesterState.units--; document.getElementById('unitsValue').innerText = requesterState.units; };
+    const increment = document.getElementById('incrementUnits');
+    if (increment) increment.onclick = () => { if(requesterState.units < 10) requesterState.units++; document.getElementById('unitsValue').innerText = requesterState.units; };
+    const bloodSelect = document.getElementById('bloodGroupSelect');
+    if (bloodSelect) bloodSelect.onchange = (e) => { requesterState.bloodGroup = e.target.value; };
+    const hospitalInput = document.getElementById('hospitalInput');
+    if (hospitalInput) hospitalInput.onchange = (e) => { requesterState.hospital = e.target.value; };
+    const refreshLoc = document.getElementById('refreshLocation');
+    if (refreshLoc) refreshLoc.onclick = () => { requesterState.location = t('mirpurUpdated'); simulateLocationDetection(); };
+    const sendEmergency = document.getElementById('sendEmergencyBtn');
+    if (sendEmergency) sendEmergency.onclick = () => {
+      if (requesterState.location === t('autoDetecting')) requesterState.location = t('gulshanAuto');
+      currentScreen = 'searching';
+      render();
+      if (requesterState.searchingInterval) clearTimeout(requesterState.searchingInterval);
+      requesterState.searchingInterval = setTimeout(() => {
+        if (currentScreen === 'searching' && currentUserType === 'requester') {
+          requesterState.donor = { ...mockDonorFound, bloodGroup: requesterState.bloodGroup };
+          currentScreen = 'donorFound';
+          render();
+        }
+      }, 2200);
+    };
+    const cancelRequest = document.getElementById('cancelRequestBtn');
+    if (cancelRequest) cancelRequest.onclick = () => { currentScreen = 'splash'; render(); };
+    const cancelSearch = document.getElementById('cancelSearchBtn');
+    if (cancelSearch) cancelSearch.onclick = () => { if(requesterState.searchingInterval) clearTimeout(requesterState.searchingInterval); currentScreen = 'splash'; render(); };
+    const callDonor = document.getElementById('callDonorBtn');
+    if (callDonor) callDonor.onclick = () => alert(t('alertCallingDonor').replace('{name}', requesterState.donor?.name || "Ayesha"));
+    const chatDonor = document.getElementById('chatDonorBtn');
+    if (chatDonor) chatDonor.onclick = () => alert(t('alertChatDonor'));
+    const completeManual = document.getElementById('completeManualBtn');
+    if (completeManual) completeManual.onclick = () => { currentScreen = 'completed'; render(); };
+    const thankDonor = document.getElementById('thankDonorBtn');
+    if (thankDonor) thankDonor.onclick = () => alert(t('alertThankYou'));
+    const reportIssue = document.getElementById('reportIssueBtn');
+    if (reportIssue) reportIssue.onclick = () => alert(t('alertIssueReported'));
+    const newRequest = document.getElementById('newRequestBtn');
+    if (newRequest) newRequest.onclick = () => { requesterState.units = 2; requesterState.bloodGroup = "A+"; requesterState.hospital = ""; currentScreen = 'requestForm'; render(); };
+    const backHome = document.getElementById('backToSplashHome');
+    if (backHome) backHome.onclick = () => { currentScreen = 'splash'; render(); };
+
+    const toggleDiv = document.getElementById('availabilityToggle');
+    if (toggleDiv) toggleDiv.onclick = () => { donorState.isAvailable = !donorState.isAvailable; render(); };
+    if (currentUserType === 'donor' && currentScreen === 'donorHome' && donorState.isAvailable) {
+      if (window._simulateReqTimeout) clearTimeout(window._simulateReqTimeout);
+      window._simulateReqTimeout = setTimeout(() => {
+        if (currentUserType === 'donor' && currentScreen === 'donorHome' && donorState.isAvailable) {
+          currentScreen = 'incomingRequest';
+          render();
+        }
+      }, 4000);
+    }
+    const acceptEmergency = document.getElementById('acceptEmergencyBtn');
+    if (acceptEmergency) acceptEmergency.onclick = () => { currentScreen = 'liveConnection'; render(); };
+    const declineEmergency = document.getElementById('declineEmergencyBtn');
+    if (declineEmergency) declineEmergency.onclick = () => { currentScreen = 'donorHome'; render(); };
+    const liveCall = document.getElementById('liveCallBtn');
+    if (liveCall) liveCall.onclick = () => alert(t('alertCallingPatient'));
+    const liveChat = document.getElementById('liveChatBtn');
+    if (liveChat) liveChat.onclick = () => alert(t('alertLiveChat'));
+    const navigate = document.getElementById('navigateBtn');
+    if (navigate) navigate.onclick = () => alert(t('alertNavigate'));
+    const completeDonation = document.getElementById('completeDonationBtn');
+    if (completeDonation) completeDonation.onclick = () => { alert(t('alertDonationComplete')); currentScreen = 'donorHome'; donorState.isAvailable = true; render(); };
+  }
+
+  function init() {
+    requesterState.location = t('gulshanAuto');
+    const label = document.getElementById('langToggleLabel');
+    if (label) label.innerText = t('langLabel');
+    render();
+  }
+  init();
+</script>
+</body>
+</html>
